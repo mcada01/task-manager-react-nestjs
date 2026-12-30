@@ -14,6 +14,7 @@ Built as a technical assessment.
 - User registration and login with JWT
 - Passwords hashed with bcrypt
 - Create, list, edit and delete tasks
+- Each user can only access their own tasks
 
 ## Getting started
 
@@ -26,17 +27,18 @@ cd task-manager-react-nestjs
 
 ### API
 
-Create a PostgreSQL database, then add `domina-api/.env` with `APP_PORT`, `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` and `DB_DATABASE`.
+Create a PostgreSQL database, copy `domina-api/.env.example` to `domina-api/.env` and fill in the values. `JWT_SECRET` is required.
 
 ```bash
 cd domina-api
+cp .env.example .env
 npm install
 npm run start:dev
 ```
 
 ### Web
 
-Add `domina-web/.env` with `REACT_APP_API_URL` pointing to the API.
+Add `domina-web/.env` with `REACT_APP_API_URL` pointing to the API (for example `http://localhost:3001`).
 
 ```bash
 cd domina-web
