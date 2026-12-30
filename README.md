@@ -1,81 +1,55 @@
-# Domina-test
-Domina test is a project based on services that allows to manager users and theirs tasks.
+# Task Manager (React + NestJS)
 
-System inits with the user creation; so when he loggin and yours info is valid it generate token through JWT.
-This token is send into header of the requests to backend for manage the logged user tasks.
+Full stack app where users register, log in and manage their own tasks.
+Built as a technical assessment.
 
+## Tech stack
 
-### Architecture
--Prueba domina<br>
----domina-api<br>
------src<br>
--------task<br>
----------dto<br>
----------controller<br>
----------entity<br>
----------module<br>
----------service<br>
--------user<br>
----------dto<br>
----------controller<br>
----------entity<br>
----------module<br>
----------service<br>
--------app.controller<br>
--------app.module<br>
--------app.service<br>
------.env<br>
------package.json<br>
----domina-web<br>
------src<br>
--------components<br>
--------pages<br>
--------servicies<br>
--------App.tsx<br>
------.env<br>
------package.json
-		
+- **Front end:** React 18, TypeScript, React Router 6, Axios, Bootstrap 5
+- **Back end:** Node.js, NestJS 9, TypeORM, Passport JWT, bcrypt
+- **Database:** PostgreSQL
 
+## Features
 
-### Prerequisites
-* React (https://react.dev/)
-* Node (https://nodejs.org/en)
+- User registration and login with JWT
+- Passwords hashed with bcrypt
+- Create, list, edit and delete tasks
 
+## Getting started
 
+Requirements: Node.js, npm and PostgreSQL.
 
-### Installation
-Clone the repository:<br>
-git clone https://github.com/mcada01/domina-test.git <br>
+```bash
+git clone https://github.com/mcada01/task-manager-react-nestjs.git
+cd task-manager-react-nestjs
+```
 
-Front:<br>
-1.Change to the repository directory:<br>
-cd domina-web <br>
-2.Install dependencies:<br>
-npm install	<br>
-3. Run app:<br>
-npm start<br>
+### API
 
-Back:<br>
-1.Change to the repository directory:<br>
-cd domina-api <br>
-2.Install dependencies:<br>
-npm install	<br>
-3. Run app<br>
-npm run start:debug
+Create a PostgreSQL database, then add `domina-api/.env` with `APP_PORT`, `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` and `DB_DATABASE`.
 
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/login.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/register.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/viewTasks.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/addTask.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/editTask.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/deleteTask.png'/>
-<img src='https://github.com/mcada01/domina-test/blob/f06f6f2c68ac6881120a0420bd8d632c8ecf4c4a/domina-web/src/assets/logout.png'/>
+```bash
+cd domina-api
+npm install
+npm run start:dev
+```
 
+### Web
 
-### Backup
-Into the file backup_domina is the backup uses to tests.
+Add `domina-web/.env` with `REACT_APP_API_URL` pointing to the API.
 
+```bash
+cd domina-web
+npm install
+npm start
+```
 
+## API testing
 
-### API requests
-Into the file Domina.postman_collection.json is the collection to import into postman.
+Import `Domina.postman_collection.json` into Postman.
+
+## Screenshots
+
+| Login | Tasks | New task |
+|---|---|---|
+| ![Login](domina-web/src/assets/login.png) | ![Tasks](domina-web/src/assets/viewTasks.png) | ![New task](domina-web/src/assets/addTask.png) |
