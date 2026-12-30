@@ -8,12 +8,12 @@ import {
   Request,
   Patch,
   Delete,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { TaskService } from './task.service';
 import { CreateTaskDto } from './create-task.dto';
 import { Task } from './task.entity';
 import { AuthGuard } from '@nestjs/passport';
-import { Query } from 'typeorm/driver/Query';
 
 @Controller('tasks')
 export class TaskController {
@@ -42,7 +42,7 @@ export class TaskController {
 
   @UseGuards(AuthGuard('jwt'))
   @Delete('/:id')
-  async delete(@Request() req, @Param() param): Promise<Task> {
-    return this.taskService.delete(param.id);
+  async delete(@Request() req, @Param('id', ParseIntPipe) id: number): Promise<Task> {
+    return this.taskService.delete(req.user.id, id);
   }
 }
